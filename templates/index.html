@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Forecaster</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 40px; display: flex; justify-content: center;}
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 450px;}
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 25px; font-weight: 600;}
+        label { font-weight: bold; color: #34495e; font-size: 14px;}
+        /* Added select to the styling */
+        input, select { width: 100%; padding: 12px; margin: 8px 0 20px 0; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; background-color: white;}
+        input:focus, select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);}
+        button { width: 100%; background-color: #3b82f6; color: white; padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s;}
+        button:hover { background-color: #2563eb; }
+        .result { text-align: center; margin-top: 25px; padding: 15px; background-color: #e0f2fe; border-radius: 8px; color: #0369a1; font-size: 18px;}
+        .error { background-color: #fee2e2; color: #b91c1c; font-size: 14px;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Inventory Forecaster</h2>
+        <form method="POST">
+            <label>Target Date</label>
+            <input type="date" name="date" required>
+
+            <label>City</label>
+            <select name="city" required>
+                <option value="" disabled selected>Select a City</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Pune">Pune</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+            </select>
+
+            <label>Store Format</label>
+            <select name="store_format" required>
+                <option value="" disabled selected>Select Format</option>
+                <option value="Super">Supermarket</option>
+                <option value="Hyper">Hypermarket</option>
+                <option value="Convenience">Convenience Store</option>
+            </select>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Home Care">Home Care</option>
+                <option value="Personal Care">Personal Care</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+            </select>
+
+            <label>Brand</label>
+            <select name="brand" required>
+                <option value="" disabled selected>Select Brand</option>
+                <option value="Nestle">Nestle</option>
+                <option value="PepsiCo">PepsiCo</option>
+                <option value="Unilever">Unilever</option>
+                <option value="ITC">ITC</option>
+                <option value="Amul">Amul</option>
+                <option value="Britannia">Britannia</option>
+                <option value="Parle">Parle</option>
+                <option value="Tata">Tata</option>
+            </select>
+
+            <button type="submit">Predict Demand</button>
+        </form>
+
+        {% if prediction is not none %}
+            {% if 'Error' in prediction|string %}
+                <div class="result error"><strong>{{ prediction }}</strong></div>
+            {% else %}
+                <div class="result">
+                    Recommended Stock: <br>
+                    <strong style="font-size: 28px;">{{ prediction }} Units</strong>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
