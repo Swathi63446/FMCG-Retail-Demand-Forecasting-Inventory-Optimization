@@ -21,13 +21,3 @@ The model is trained on a 100,000-row synthetic FMCG retail transaction dataset 
 * The raw invoice-level data was preprocessed and aggregated into daily summaries.
 * Features include temporal data (month, day of week), geographic context, store formats, and product categories.
 
-## Project Structure
-```text
-inventory_forecasting/
-│
-├── app.py                  # Main Flask backend and API routing
-├── model.pkl               # Trained Machine Learning model
-├── encoders.pkl            # Saved LabelEncoders for categorical inputs
-├── requirements.txt        # Python dependencies
-└── templates/
-    └── index.html          # Web application UI
